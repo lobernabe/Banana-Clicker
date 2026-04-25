@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Phase 1 Implementation</title>
+	</head>
+	<body style="font-family: Helvetica;">
+
+	<div id="dialog"></div>
+
+		<div id ="gameBody" style="display: none; gap: 20px;">
+			<!-- Section that controls click and click count -->
+			<div style="flex: 1; background: #ffffc5; padding: 1%;">
+				<div style="display: flex; align-items: center; justify-content: left;">
+					<br><br><br><br><br><br><br><br><br><br><br><br>
+					<div style="flex: 1; margin-left: 15%; font-size: xx-large;" id="clickCount"></div>
+					<div id="app" style="flex: 1;"></div>
+				</div>
+			</div>
+
+			<!-- Section that controls clicking upgrade -->
+			<div style="flex: 1; background: #90d5ff; padding: 1%;">
+				<h3 style="margin-left: 11%; margin-right: 10%; width: 80%;">Purchase Clicking Upgrades</h3>
+				<div style="margin-left: 11%;" id="clicksPerClick"></div>
+				<br>
+				<div id="clickUpgrade"></div>
+				<div id="clickAutoclick"></div>
+			</div>
+
+			<!-- Section that controls money and money upgrade -->
+			<div style="flex: 1; background: #90d5ff; padding: 1%;">
+				<h3 style="margin-left: 11%; margin-right: 10%; width: 80%;">Purchase Money Generating Upgrades</h3>
+				<div style="margin-left: 11%;" id="moneyPerClick"></div>
+				<br>
+				<div id="moneyUpgrade"></div>
+				<div id="moneyAutoclick"></div>
+			</div>
+		</div>
+
+		<!-- 1. the page is loaded, 2. start running code -->
+		<script type="module" src="/src/main.ts"></script>
+		<script
+				src="https://cdn.jsdelivr.net/npm/@electric-sql/pglite-repl/dist-webcomponent/Repl.js"
+				type="module"
+		></script>
+		<br>
+		<details>
+			<summary style="font-family: Courier New;">Show/hide REPL</summary>
+			<!-- Include the Repl web component in your page -->
+			<pglite-repl id="repl"></pglite-repl>
+		</details>
+		<script type="module">
+			import db from './src/model/connection.ts'
+			// Retrieve the Repl element
+			const repl = document.getElementById('repl')
+
+			// REPL to your PGlite instance
+			repl.pg = db()
+		</script>
+
+
+	</body>
+</html>
